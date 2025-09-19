@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { useRouter } from "next/navigation";
 
 const formSchema = z.object({
   fullName: z.string().min(2, { message: "Name must be at least 2 characters." }),
@@ -23,6 +24,7 @@ const formSchema = z.object({
 });
 
 export function RegisterForm({ role: initialRole }: { role: "citizen" | "official" }) {
+  const router = useRouter();
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -36,6 +38,11 @@ export function RegisterForm({ role: initialRole }: { role: "citizen" | "officia
   function onSubmit(values: z.infer<typeof formSchema>) {
     console.log(values);
     // TODO: Implement Firebase registration
+    if (values.role === 'citizen') {
+      router.push('/citizen');
+    } else {
+      router.push('/official');
+    }
   }
 
   return (
